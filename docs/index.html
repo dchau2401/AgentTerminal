@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentTerminal — a desktop board for your orchestrator agent</title>
+<meta name="description" content="AgentTerminal is a free, open-source Windows app that shows what your orchestrator agent is working on, and lets you grant it SSH/VNC access to your machine when you choose.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: #0d1117; color: #e6edf3; line-height: 1.6; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 2.6rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+  h2 { font-size: 1.35rem; margin: 40px 0 10px; }
+  p, li { color: #c9d4e0; }
+  .tagline { font-size: 1.2rem; color: #9fb2c8; margin: 0 0 28px; }
+  .shot { width: 100%; border: 1px solid #26303d; border-radius: 10px; display: block; }
+  .dl { display: inline-block; background: #1f6feb; color: #fff; font-weight: 600; font-size: 1.1rem; padding: 14px 28px; border-radius: 8px; text-decoration: none; margin: 8px 12px 8px 0; }
+  .dl:hover { background: #2b7fff; }
+  .ghost { display: inline-block; border: 1px solid #3a4656; color: #e6edf3; padding: 13px 22px; border-radius: 8px; text-decoration: none; }
+  .card { background: #131a23; border: 1px solid #26303d; border-radius: 10px; padding: 18px 22px; margin: 18px 0; }
+  .warn { border-color: #6e4b12; background: #1d1808; }
+  code { background: #1c2634; padding: 1px 6px; border-radius: 4px; font-size: 0.92em; }
+  a { color: #58a6ff; }
+  footer { margin-top: 56px; color: #7d8ea3; font-size: 0.9rem; border-top: 1px solid #26303d; padding-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>AgentTerminal</h1>
+  <p class="tagline">A desktop board that shows what your orchestrator agent is working on, right now, on your own Windows machine — and gives that agent a way to reach the machine when you allow it.</p>
+
+  <img class="shot" src="screenshot.png" alt="AgentTerminal main board with agent cards, progress rings, storage strip and task board (sample data)">
+
+  <h2>Download</h2>
+  <p>
+    <a class="dl" href="https://github.com/dchau2401/AgentTerminal/releases/latest/download/AgentTerminal-v1.0.0.zip">Download AgentTerminal v1.0.0 (.zip)</a>
+    <a class="ghost" href="https://github.com/dchau2401/AgentTerminal/releases/latest">Release notes</a>
+  </p>
+  <p>The zip contains the app, a sample configuration, sample data files, the README, and the agent handoff guide. The bare <code>AgentTerminal.exe</code> is also attached to the release if you prefer it on its own.</p>
+
+  <div class="card warn">
+    <strong>Windows SmartScreen:</strong> the exe is not code-signed yet, so Windows will warn the first time you run it. Click <em>More info → Run anyway</em> once; it will not ask again. If you prefer, build it from source instead — it compiles with the .NET Framework's own compiler, no SDK needed (see <code>build.bat</code> in the repo).
+  </div>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Live task board:</strong> one card per agent with a progress ring, an optional usage-remaining ring, a storage strip, and tasks grouped by project.</li>
+    <li><strong>Notes to your agent:</strong> click any task and leave a note; your orchestrator picks it up as a file and acts on it in that task's context.</li>
+    <li><strong>Orchestrator access panel:</strong> shows and controls your SSH and VNC services, so you decide when your agent may connect to this machine.</li>
+    <li><strong>Custom panels:</strong> generic JSON-fed panels for anything domain-specific your agent publishes.</li>
+    <li><strong>Zero AI in the app:</strong> AgentTerminal contains no AI and makes no network calls. It only reads and writes local JSON files and, when you click a toggle, starts or stops a local Windows service. All intelligence lives in your orchestrator.</li>
+  </ul>
+
+  <h2>Requirements</h2>
+  <ul>
+    <li>Windows 10 or 11 (64-bit recommended), .NET Framework 4.8 (preinstalled on current Windows).</li>
+    <li>An orchestrator agent, or a small publisher script, that writes the JSON files the board renders.</li>
+    <li>For remote access: OpenSSH Server (a Windows optional feature) and/or a VNC server such as TightVNC.</li>
+  </ul>
+
+  <h2>Setting it up with your own agent</h2>
+  <p>Hand your agent the <a href="https://github.com/dchau2401/AgentTerminal/blob/main/AGENT_HANDOFF.md">AGENT_HANDOFF.md</a> guide from the repo. It documents the file formats, the publishing loop, the note pickup convention, and the safety rules, so an agent with no other context can run the board for you.</p>
+
+  <div class="card warn">
+    <strong>Security note:</strong> turning on SSH or VNC exposes this machine to the network. Run remote access over a private network or VPN (for example Tailscale), prefer key-only SSH with password sign-in disabled, and stop the services when you are not using them. AgentTerminal never stores passwords.
+  </div>
+
+  <h2>Source &amp; license</h2>
+  <p>Full source (a single C# file) is in the <a href="https://github.com/dchau2401/AgentTerminal">GitHub repository</a>, released under the MIT license.</p>
+
+  <footer>AgentTerminal — free and open source. The screenshot above shows sample data only.</footer>
+
+</div>
+</body>
+</html>

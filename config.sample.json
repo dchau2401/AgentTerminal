@@ -1,0 +1,51 @@
+{
+  "agents": [
+    {
+      "match": [
+        "orchestrator"
+      ],
+      "name": "Orchestrator",
+      "role": "ORCHESTRATOR - RUNS THIS BOARD",
+      "usage_key": null
+    },
+    {
+      "match": [
+        "coder"
+      ],
+      "name": "Coder",
+      "role": "CODING AGENT",
+      "usage_key": "coder"
+    },
+    {
+      "match": [
+        "reviewer"
+      ],
+      "name": "Reviewer",
+      "role": "REVIEW AGENT",
+      "usage_key": null
+    }
+  ],
+  "app_title": "AgentTerminal",
+  "board_title": "WORK IN PROGRESS",
+  "custom_data_file": "custom.json",
+  "data_file": "data.json",
+  "notes_folder": "notes",
+  "orchestrator_name": "Orchestrator",
+  "project_order": [
+    "Example Project"
+  ],
+  "refresh_seconds": 15,
+  "remote_access": {
+    "ssh": {
+      "label": "SSH (OpenSSH Server)",
+      "port": 22,
+      "service_name": "sshd"
+    },
+    "vnc": {
+      "label": "VNC (TightVNC Server)",
+      "port": 5900,
+      "service_name": "tvnserver"
+    }
+  },
+  "tasks_file": "tasks.json"
+}
